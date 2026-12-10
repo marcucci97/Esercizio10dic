@@ -5,6 +5,15 @@ public class Cellulare {
 	private double creditoDisponibile;
 	private int chiamateEffettuate;
 	private double tariffa;
+	
+	public boolean puoChiamare() {
+		if (creditoDisponibile >0 && tariffa >0) {
+			return true;
+		} else {
+			System.out.println("[ERRORE] Impossibile chiamare: credito esaurito o tariffa non impostata");
+			return false;
+		}
+	}
 
 	// 1)
 	public void ricarica(int importo) {
@@ -13,7 +22,7 @@ public class Cellulare {
 			double creditoArrotondato = Math.round(creditoDisponibile * 100.0) / 100.0;
 			System.out.println("[SMS] Ricarica di " + importo + "€ effettuata. Nuovo credito: " + creditoArrotondato + "€.");
 		} else {
-			System.out.println("[SMS] Operazione annullata: importi consentiti solo 5€, 10€ o 25€.");
+			System.out.println("[SMS] Operazione annullata: importi consentiti solo €: 5, 10 o 25.");
 		}
 	}
 

@@ -23,7 +23,7 @@ public class CellulareTest {
 
 			switch (scelta) {
 			case 1:
-				System.out.print("Inserisci l'importo della ricarica: 5€, 10€ o 25€");
+				System.out.print("Inserisci solo l'importo della ricarica (5, 10 o 25): €");
 				int importo = scanner.nextInt();
 				telefono.ricarica(importo);
 			break;
@@ -35,11 +35,13 @@ public class CellulareTest {
 			break;
 
 			case 3:
-				System.out.print("Digita il numero da comporre: ");
-				String numero = scanner.next();
-				System.out.print("Digita i minuti di durata (con una virgola al centro): "); 
-				double minuti = scanner.nextDouble();
-				telefono.chiama(numero, minuti);
+				if (telefono.puoChiamare()) {
+					System.out.print("Digita il numero da comporre: ");
+					String numero = scanner.next();
+					System.out.print("Digita i minuti di durata (inserisci la virgola tra min. e sec.): ");
+					double minuti = scanner.nextDouble();
+					telefono.chiama(numero, minuti);
+				}
 			break;
 
 			case 4:
@@ -65,5 +67,6 @@ public class CellulareTest {
 		} while (scelta != 7);
 
 		scanner.close();
+		System.exit(0);
 	}
 }
